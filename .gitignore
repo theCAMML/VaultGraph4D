@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+renderer.log
+window-state.json
+.DS_Store
+Thumbs.db

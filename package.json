@@ -1,0 +1,52 @@
+{
+  "name": "vaultgraph4d",
+  "version": "2.0.0",
+  "description": "3D Visual Knowledge Graph for Obsidian Vaults",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "node server.js",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.vaultgraph4d.app",
+    "productName": "VaultGraph4D",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "shortcutName": "VaultGraph4D"
+    },
+    "portable": {
+      "artifactName": "VaultGraph4D-Portable.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "assets/**",
+      "node_modules/chokidar/**"
+    ]
+  },
+  "devDependencies": {
+    "chokidar": "^5.0.0",
+    "electron": "^36.9.5",
+    "electron-builder": "^26.15.3"
+  }
+}

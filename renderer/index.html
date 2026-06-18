@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; connect-src 'self';">
+  <title>VaultGraph4D</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Stub Node.js globals for libraries that check for process/browser
+    if (typeof process === 'undefined') {
+      window.process = { env: { NODE_ENV: 'production' }, version: '', browser: true };
+    }
+  </script>
+</head>
+<body>
+  <!-- Custom titlebar -->
+  <div id="titlebar">
+    <div class="titlebar-drag">
+      <span class="titlebar-icon">🏙</span>
+      <span class="titlebar-title">VAULT CITY</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn" id="btn-minimize" title="Minimize">─</button>
+      <button class="titlebar-btn" id="btn-maximize" title="Maximize">□</button>
+      <button class="titlebar-btn titlebar-close" id="btn-close" title="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- 3D graph container -->
+  <div id="graph"></div>
+
+  <!-- Loading -->
+  <div id="loading">Mapping city...</div>
+
+  <!-- Top toolbar -->
+  <div id="topbar">
+    <div class="brand">🏙 VAULT CITY</div>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search buildings, districts... ( / )" autocomplete="off">
+      <div id="search-results" class="hidden"></div>
+    </div>
+    <select id="vault-select"></select>
+    <span id="stats"></span>
+    <div class="view-toggle">
+      <button class="view-btn active" data-view="city" title="City view (1)">🏙</button>
+      <button class="view-btn" data-view="satellite" title="Satellite view (2)">🛰</button>
+      <button class="view-btn" data-view="street" title="Street view (3)">🚶</button>
+    </div>
+    <div class="toolbar-actions">
+      <button id="refresh-btn" title="Refresh (R)">↻</button>
+      <button id="export-png" title="Export PNG">📷</button>
+      <button id="export-json" title="Export JSON">💾</button>
+      <button id="toggle-rotate" title="Auto-rotate">♻</button>
+      <button id="toggle-labels" title="Toggle labels">🏷</button>
+      <button id="toggle-stats-panel" title="Dashboard">📊</button>
+      <button id="add-vault-btn" title="Add Vault (Ctrl+O)">＋</button>
+    </div>
+  </div>
+
+  <!-- Left sidebar -->
+  <div id="sidebar">
+    <h3>DISTRICTS</h3>
+    <div id="legend"></div>
+    <h3>TALLEST BUILDINGS</h3>
+    <div id="hub-ranking"></div>
+    <h3>TAGS</h3>
+    <div id="tag-list"></div>
+  </div>
+
+  <!-- Bottom controls -->
+  <div id="controls">
+    <button id="play-btn">▶</button>
+    <input type="range" id="time-slider" min="0" max="1000" value="1000">
+    <span id="time-label">All time</span>
+    <button id="orphan-btn">Islands</button>
+  </div>
+
+  <!-- Note panel -->
+  <div id="note-panel" class="hidden">
+    <div class="panel-header">
+      <h2 id="note-title"></h2>
+      <div id="note-meta"></div>
+      <div class="panel-tabs">
+        <button class="tab-btn active" data-tab="preview">Preview</button>
+        <button class="tab-btn" data-tab="backlinks">Backlinks</button>
+        <button class="tab-btn" data-tab="edit">Edit</button>
+      </div>
+      <button id="close-panel" class="close-btn">×</button>
+    </div>
+    <div id="tab-preview" class="tab-content active">
+      <div id="note-content"></div>
+    </div>
+    <div id="tab-backlinks" class="tab-content">
+      <div id="backlinks-list"></div>
+    </div>
+    <div id="tab-edit" class="tab-content">
+      <textarea id="note-editor"></textarea>
+      <button id="save-note" class="action-btn">Save</button>
+    </div>
+  </div>
+
+  <!-- Stats panel -->
+  <div id="stats-panel" class="hidden">
+    <button id="close-stats" class="close-btn">×</button>
+    <h2>City Dashboard</h2>
+    <div id="stats-content"></div>
+  </div>
+
+  <!-- Shortcuts -->
+  <div id="shortcuts-overlay" class="hidden">
+    <div class="shortcuts-panel">
+      <h2>Keyboard Shortcuts</h2>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><kbd>/</kbd> <span>Search</span></div>
+        <div class="shortcut-row"><kbd>Esc</kbd> <span>Close panel / clear</span></div>
+        <div class="shortcut-row"><kbd>←</kbd> <kbd>→</kbd> <span>Navigate neighbors</span></div>
+        <div class="shortcut-row"><kbd>1</kbd> <span>City view</span></div>
+        <div class="shortcut-row"><kbd>2</kbd> <span>Satellite view</span></div>
+        <div class="shortcut-row"><kbd>3</kbd> <span>Street view</span></div>
+        <div class="shortcut-row"><kbd>R</kbd> <span>Refresh graph</span></div>
+        <div class="shortcut-row"><kbd>Ctrl+O</kbd> <span>Add vault</span></div>
+        <div class="shortcut-row"><kbd>F11</kbd> <span>Fullscreen</span></div>
+      </div>
+      <button class="action-btn" onclick="document.getElementById('shortcuts-overlay').classList.add('hidden')">Got it</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/3d-force-graph.min.js"></script>
+  <script src="vendor/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
